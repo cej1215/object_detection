@@ -73,7 +73,7 @@ private:
   std::string nav_status_topic_ = "/navigate_to_pose/_action/status";
   std::string target_topic_ = "/target/center_error_and_z";
 
-  double lost_timeout_{1.0}; //0.25            // target fresh timeout [s]
+  double lost_timeout_{2.5}; //0.25            // target fresh timeout [s]
   double alignment_threshold_{0.05};     // abs(e) <= th => aligned
 
   // -------------------------
@@ -103,7 +103,7 @@ private:
   // -------------------------
   struct {
     rclcpp::Time enter_time;
-    double settle_sec{0.3};
+    double settle_sec{2.0}; // detect_stop에서 몇초간 안정화를 둘지
   } stop_;
 
   // -------------------------
